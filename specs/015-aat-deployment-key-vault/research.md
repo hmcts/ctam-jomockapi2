@@ -29,7 +29,7 @@ keyVaults:
 - The vault name is `<key>-<global.environment>` unless `excludeEnvironmentSuffix` is set, so `ctam` becomes `ctam-aat` in AAT (and `ctam-prod` in production).
 - Each secret entry is either a plain name or `{name, alias}`. The alias becomes `objectAlias`, the file name under the mount.
 - The mount path defaults to `/mnt/secrets/<key>/`, so the secret appears at `/mnt/secrets/ctam/JO_SECURITY_BEARER_TOKENS`.
-- The chart creates a `SecretProviderClass` named `<release>-ctam`, a CSI volume `vault-ctam` and a read-only volume mount.
+- The chart creates a `SecretProviderClass` named `<release>-java-ctam` (for Flux, `ctam-jomockapi-java-ctam`), a CSI volume `vault-ctam` and a read-only volume mount.
 
 **Alternatives rejected**:
 

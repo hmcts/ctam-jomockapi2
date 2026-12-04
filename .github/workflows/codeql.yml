@@ -6,7 +6,7 @@ on:
     - cron: '27 4 * * 1' # weekly, Monday 04:27 UTC
   pull_request:
   push:
-    branches: [main]
+    branches: [master]
 
 permissions:
   contents: read

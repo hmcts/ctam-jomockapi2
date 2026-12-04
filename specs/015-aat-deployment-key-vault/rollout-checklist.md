@@ -323,7 +323,7 @@ POD=$(kubectl --context cft-aat-00-aks -n ctam get pods -l app.kubernetes.io/nam
 | `kubectl -n ctam exec $POD -- ls /mnt/secrets/ctam/` | `JO_SECURITY_BEARER_TOKENS` |
 | `kubectl -n ctam exec $POD -- printenv SPRING_CONFIG_IMPORT` | `configtree:/mnt/secrets/ctam/` |
 | `kubectl -n ctam exec $POD -- printenv JO_SECURITY_BEARER_TOKENS` | nothing (must be unset) |
-| `kubectl -n ctam get secretproviderclass` | `ctam-jomockapi-ctam` |
+| `kubectl -n ctam get secretproviderclass` | `ctam-jomockapi-java-ctam` |
 
 The container image is distroless, so `ls`, `printenv` and `exec` may not exist in it. If so, check with:
 
