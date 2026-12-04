@@ -105,7 +105,7 @@ A CTAM team member gets an ordered checklist of everything outside this reposito
 **Acceptance Scenarios**:
 
 1. **Given** the checklist, **When** a team member follows it in order, **Then** each step names exactly what to change, where, and how to check it worked.
-2. **Given** the repository after this feature, **When** someone searches it for the default-branch name, **Then** every current instruction, workflow and pipeline comment says `master`. Only historical feature records (specs 001 to 014) still say `main`.
+2. **Given** the repository after this feature, **When** someone searches it for the default-branch name, **Then** every current instruction, workflow and pipeline comment says `master`. Only historical records still say `main`: specs 001 to 014, and statements of past events such as CLAUDE.md's "001 … merged to `main`".
 
 ### Edge Cases
 
@@ -142,7 +142,7 @@ A CTAM team member gets an ordered checklist of everything outside this reposito
 
 **Default branch**
 
-- **FR-012**: Every current reference in the repository to the default branch MUST say `master`: GitHub Actions triggers, Jenkinsfile comments, README, `CNP-ONBOARDING-PLAN.md` and `CLAUDE.md`. Historical feature records (specs 001 to 014) are left unchanged.
+- **FR-012**: Every current reference in the repository to the default branch MUST say `master`: GitHub Actions triggers, Jenkinsfile comments, README, `CNP-ONBOARDING-PLAN.md` and `CLAUDE.md`. Historical records are left unchanged: specs 001 to 014, and statements of past events (such as CLAUDE.md's "merged to `main`" for 001).
 - **FR-013**: The feature MUST NOT rename branches or change GitHub settings. It MUST document the exact commands and settings for the team to apply, and in what order relative to merging (EC-007).
 
 **Documentation and safety**

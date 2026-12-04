@@ -197,7 +197,7 @@ GitHub settings, read with `gh api` on 2026-12-04:
   - `values.yaml` doesn't set `JO_SECURITY_BEARER_TOKENS` or `aadIdentityName`;
   - the preview template has `disableKeyVaults: true`, the quoted `${TEST_BEARER_TOKEN}` and an `optional:` import;
   - the AAT template sets only `image` and `ingressHost`.
-- **`src/integrationTest/.../config/ConfigTreeBearerTokensIntegrationTest`**. It starts the application with `--spring.config.import=configtree:<temp dir>/`:
+- **`src/integrationTest/.../jo/ConfigTreeBearerTokensIntegrationTest`** (flat, like every existing integration test). It starts the application with `--spring.config.import=configtree:<temp dir>/`:
   - a file holding two tokens plus a newline gives exactly those two tokens;
   - a missing directory stops start-up;
   - an empty file stops start-up.
@@ -237,3 +237,43 @@ No conflict, no amendment.
 - **XVII, XVIII**: no endpoint changes, so Postman and OpenAPI are unchanged.
 
 The constitution's "main build pipeline" wording is generic and needs no change.
+
+## R-11 Reference: `service-api-marketplace` (product `apim`)
+
+Read on 2026-12-04 from the local clone `../service-api-marketplace` (branch `master`, head `671b93d`) and from `cnp-flux-config` history. The apim Flux files are taken from `acb069045b3^`, because the product was removed in `25e0b52041c` on 2026-11-02.
+
+apim is an HMCTS Java service that deployed to AAT from `master` with Key Vault secrets and workload identity.
+
+**What it confirms**:
+
+| Point | apim | 015 |
+|---|---|---|
+| Default branch | `master`; CI and CodeQL on `master`; plan item 1.3 "Branch protection on `master`" | Same after the rename (R-7) |
+| Pipeline AAT copy address | `apim-marketplace-staging.aat.platform.hmcts.net`, health check at `/health` (its plan 7.2) | `ctam-jomockapi-staging.aat.platform.hmcts.net` (R-5) |
+| AAT values template | `values.aat.template.yaml` with `image: ${IMAGE_NAME}` | Same (R-5) |
+| Vault naming | key `apim` resolves to `apim-<env>` | key `ctam` resolves to `ctam-<env>` (R-1) |
+| Secret aliases | upper-case aliases (`POSTGRES_USER`, …) read by the config tree | `JO_SECURITY_BEARER_TOKENS` (R-1) |
+| Managed identity | `apim-aat-mi` in `managed-identities-aat-rg` (its names table) | `ctam-aat-mi`, same resource group expected (R-9) |
+| Flux namespace | `apps/apim/base/kustomize.yaml` with `WI_NAME`, `TEAM_AAD_GROUP_ID`; `base/kustomization.yaml` includes `../../base/workload-identity` | Same shape (rollout step 2) |
+| Flux service account | `apps/apim/serviceaccount/aat.yaml` with the client id and `automountServiceAccountToken: false` | Same (rollout step 2) |
+| Flux AAT overlay | `apps/apim/aat/base/kustomization.yaml`: `../../base`, `nonprod-role`, patches `serviceaccount/aat.yaml` and `apim-marketplace/aat.yaml` | Same (rollout steps 2 and 5) |
+| Flux HelmRelease | chart `./stable/apim-marketplace` from GitRepository `hmcts-charts`, image `prod-<sha>-<ts>` with an `$imagepolicy` marker | Same (rollout step 5) |
+
+**Where 015 deliberately differs**:
+
+1. **Vault declaration placement.**
+   - apim repeated the full `keyVaults` list in `values.aat.template.yaml`, in `values.preview.template.yaml` and in the Flux `aat.yaml` patch. Its `values.yaml` kept the block commented out "so sbox can use apim-sbox".
+   - 015 declares it once, in `values.yaml`, because the user asked for that. Preview opts out with `disableKeyVaults`, and Flux needs no `keyVaults` patch.
+   - One list instead of three means nothing can drift. Helm replaces lists, so apim's patches had to repeat every secret.
+2. **Preview reads no vault.** apim's preview template mounted `apim-aat`, and its Flux preview overlay had workload identity. 015 keeps preview on the committed token (spec Clarifications).
+3. **Import is mandatory.**
+   - apim's `application.yaml` has `spring.config.import: "optional:configtree:/mnt/secrets/apim/,optional:configtree:/mnt/secrets/apim-sbox/"`. That's acceptable for database settings, which fail loudly when missing.
+   - For bearer tokens, `optional:` would silently fall back to `local-dev-token`, so 015 makes the import mandatory through the chart (R-2).
+4. **`aadIdentityName`.** apim sets `aadIdentityName: apim` on java chart 5.3.0. 015 uses chart 6.1.1, whose library marks it deprecated and binds identity through the namespace service account instead (R-3).
+5. **`enableAksStagingDeployment()` / `disableLegacyDeployment()`.** apim calls both, with library 2.5.4. In 2.13.5 nothing reads either flag (they are dead code), so 015 leaves them out.
+6. **Pipeline AAT host.** apim hard-codes `apim-marketplace-staging.aat.platform.hmcts.net`. 015 uses `${SERVICE_FQDN}`, which the library sets to the same host and keeps in step with the post-deploy check.
+7. **Flux AAT host.**
+   - apim's Flux `aat.yaml` set `ingressHost: apim-marketplace.aat.platform.hmcts.net`. A host on the platform domain also needs a private DNS record (`hmcts/azure-private-dns`).
+   - 015 keeps the chart default `ctam-jomockapi-aat.service.core-compute-aat.internal`, as the user specified, so Flux needs no host patch. Moving to `ctam-jomockapi.aat.platform.hmcts.net` later is a Flux `aat.yaml` patch plus a DNS record.
+8. **Image policy.** apim's `ImagePolicy` set its own `prod-` filter with `hmcts.github.com/prod-automated: disabled`. Newer teams such as transcribe rely on the shared default policy, which applies the same filter. Either works, and the checklist uses the shorter default form.
+9. **Infrastructure.** apim created its vault with Terraform in `infrastructure/` and `Jenkinsfile_parameterized`. ctam's vault and identity come from `hmcts/ctam-shared-infrastructure`, so this repository still has no Terraform.

@@ -10,6 +10,8 @@ Follow the steps in order. The order matters:
 
 None of these steps puts a token value in any repository.
 
+**Worked example**: `service-api-marketplace` (product `apim`) went through the same steps. Its Flux files are in `cnp-flux-config` history at `acb069045b3^` (`git show acb069045b3^:apps/apim/base/kustomize.yaml`, …). Research R-11 lists where 015 deliberately differs.
+
 ---
 
 ## Step 0: Check the prerequisites (read-only)
@@ -52,7 +54,7 @@ unset TOKEN
 
 ## Step 2: `cnp-flux-config`, PR A: AAT namespace and workload identity (before the branch rename)
 
-This comes back with what commit `7de0ef03d61` on branch `onboard-ctam-jomockapi2` removed for preview, and adds AAT. Model: `transcribe` PR #48142.
+This comes back with what commit `7de0ef03d61` on branch `onboard-ctam-jomockapi2` removed for preview, and adds AAT. Models: `transcribe` PR #48142, and `apim` (`git show acb069045b3^:apps/apim/base/kustomization.yaml` and `.../serviceaccount/aat.yaml`), which used the same shape.
 
 Fill in:
 
@@ -208,7 +210,7 @@ az acr repository show-tags -n hmctsprod --repository ctam/jomockapi --orderby t
 
 - [ ] Check that the chart was published to `hmcts/hmcts-charts`, path `stable/ctam-jomockapi`.
 
-Model: `transcribe` PR #48254, `deed-poll-api`.
+Models: `transcribe` PR #48254, `deed-poll-api`, and `apim` (`git show acb069045b3^:apps/apim/apim-marketplace/apim-marketplace.yaml`).
 
 ```diff
 --- /dev/null

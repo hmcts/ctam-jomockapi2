@@ -35,7 +35,7 @@ Phase 2 is empty. Nothing blocks every story: US1 owns the chart's vault, US2 th
 
 Write these first and see them fail.
 
-- [ ] T002 [P] [US1] Create `src/test/java/uk/gov/hmcts/ctam/jo/config/DeploymentValuesTest.java` (unit suite). Load YAML with `org.yaml.snakeyaml.Yaml` from the repository root, the same way existing tests locate files outside the classpath; resolve `charts/ctam-jomockapi/` from `user.dir`. Assert on `values.yaml`:
+- [ ] T002 [P] [US1] Create `src/test/java/uk/gov/hmcts/ctam/jo/config/DeploymentValuesTest.java` (unit suite). Load YAML with `org.yaml.snakeyaml.Yaml` from `Path.of("charts/ctam-jomockapi/<file>")`, relative to the project directory, as `ReferenceDataReferencesTest` does with `Path.of("src/main/resources/...")`. Assert on `values.yaml`:
   - `java.keyVaults` has exactly one key, `ctam`;
   - its `secrets` is exactly `[{name: jomockapi-bearer-tokens, alias: JO_SECURITY_BEARER_TOKENS}]`;
   - there is no `excludeEnvironmentSuffix`, `mountPath` or `disabled`;
@@ -121,7 +121,7 @@ Write these first and see them fail.
 
 **Goal**: Every current reference says `master`, and the docs point to the rollout checklist. FR-012 to FR-016.
 
-**Independent Test**: `git grep -n -w main -- ':!specs/0[01]*' ':!src' ':!gradle*' ':!build.gradle'` shows no current default-branch reference. The README and `CNP-ONBOARDING-PLAN.md` describe AAT and link the checklist.
+**Independent Test**: `git grep -n -E '\bmain\b' -- .github Jenkinsfile_CNP Jenkinsfile_nightly README.md CNP-ONBOARDING-PLAN.md CLAUDE.md`, with every hit reviewed by hand: none may name `main` as the current default branch (words such as "main-code" and "the main CI build" are fine). The README and `CNP-ONBOARDING-PLAN.md` describe AAT and link the checklist.
 
 - [ ] T012 [P] [US4] `.github/workflows/ci.yml` and `.github/workflows/codeql.yml`: change `push: branches: [main]` to `[master]`. Leave `pull_request` and the CodeQL schedule alone (R-7).
 - [ ] T013 [P] [US4] `Jenkinsfile_nightly`: header comment says it runs on `master` every weekday. Add that the CFT Jenkins nightly organisation folder discovers only `master` and `nightly-dev`, which is why the branch rename is needed (R-7). Keep the code unchanged.

@@ -107,11 +107,11 @@ Jenkinsfile_nightly                  # comments: master
 .github/workflows/ci.yml             # push: [master]
 .github/workflows/codeql.yml         # push: [master]
 src/test/java/uk/gov/hmcts/ctam/jo/config/DeploymentValuesTest.java                       # NEW
-src/integrationTest/java/uk/gov/hmcts/ctam/jo/config/ConfigTreeBearerTokensIntegrationTest.java   # NEW
+src/integrationTest/java/uk/gov/hmcts/ctam/jo/ConfigTreeBearerTokensIntegrationTest.java          # NEW
 README.md, CNP-ONBOARDING-PLAN.md, CLAUDE.md                                               # docs
 ```
 
-**Structure Decision**: the existing single-project layout. Tests go in the existing suites under the `config` package, next to `SecurityProperties`' tests.
+**Structure Decision**: the existing single-project layout. The unit test goes in the `config` package next to `SecurityProperties`' tests; the integration test sits flat in the `jo` package, like every existing integration test. Research R-11 compares the design with `service-api-marketplace`.
 
 ## Complexity Tracking
 
