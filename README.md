@@ -90,9 +90,16 @@ npx newman run postman/ctam-jomockapi.postman_collection.json \
 ```
 
 To run the same collection against a preview copy (HMCTS VPN needed), use
-`postman/ctam-jomockapi.preview.postman_environment.json`. It points at pull request 25's copy with the preview
-token (see [Bearer tokens on preview](#bearer-tokens-on-preview)); for another pull request, override `baseUrl` with
-`--env-var baseUrl=https://ctam-jomockapi-pr-<N>.preview.platform.hmcts.net`.
+`postman/ctam-jomockapi.preview.postman_environment.json`. It holds the preview token (see
+[Bearer tokens on preview](#bearer-tokens-on-preview)) and a `baseUrl` with a `<N>` placeholder, because each pull
+request has its own copy. Give the pull request's number when you run it (the copy must still be running: label the
+pull request `enable_keep_helm`):
+
+```bash
+npx newman run postman/ctam-jomockapi.postman_collection.json \
+  -e postman/ctam-jomockapi.preview.postman_environment.json \
+  --env-var baseUrl=https://ctam-jomockapi-pr-<N>.preview.platform.hmcts.net
+```
 
 Swagger UI is available at `http://localhost:8080/swagger-ui/index.html`, and the
 raw OpenAPI document at `http://localhost:8080/v3/api-docs`.

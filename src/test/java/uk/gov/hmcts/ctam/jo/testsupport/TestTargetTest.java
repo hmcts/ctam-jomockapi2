@@ -23,6 +23,12 @@ class TestTargetTest {
     }
 
     @Test
+    void removesEveryTrailingSlashFromTheConfiguredAddress() {
+        withProperty(BASE_URL_PROPERTY, "https://x.example///",
+                     () -> assertThat(TestTarget.baseUrl(PORT)).isEqualTo("https://x.example"));
+    }
+
+    @Test
     void ignoresABlankConfiguredAddress() {
         withProperty(BASE_URL_PROPERTY, "  ",
                      () -> assertThat(TestTarget.baseUrl(PORT)).isEqualTo("http://localhost:8123"));

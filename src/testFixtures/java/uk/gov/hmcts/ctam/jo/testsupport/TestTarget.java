@@ -23,7 +23,7 @@ public final class TestTarget {
     }
 
     /**
-     * The base address to call, with no trailing slash: {@link #BASE_URL_PROPERTY} when it is set and not blank,
+     * The base address to call, with no trailing slashes: {@link #BASE_URL_PROPERTY} when it is set and not blank,
      * otherwise {@code http://localhost:<localPort>}.
      */
     public static String baseUrl(int localPort) {
@@ -31,7 +31,7 @@ public final class TestTarget {
         if (configured == null) {
             return "http://localhost:" + localPort;
         }
-        return configured.endsWith("/") ? configured.substring(0, configured.length() - 1) : configured;
+        return configured.replaceAll("/+$", "");
     }
 
     /**
