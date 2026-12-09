@@ -1,5 +1,5 @@
-# TODO: replace with the owning GitHub team(s) before merging (see CNP-ONBOARDING-PLAN.md).
-* @hmcts/TODO-ctam-owners
+# The owning team: CTAM (Courts and Tribunals Availability Management).
+* @hmcts/ctam
 
 # Ignore files updated by Renovate
 gradle/wrapper/gradle-wrapper.properties
