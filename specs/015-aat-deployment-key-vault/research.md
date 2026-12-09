@@ -163,8 +163,8 @@ References found in the repository on 2026-12-04, and the decision for each:
 
 | Where | Reference | Decision |
 |---|---|---|
-| `.github/workflows/ci.yml` | `push: branches: [main]` | `[master]` |
-| `.github/workflows/codeql.yml` | `push: branches: [main]` | `[master]` |
+| `.github/workflows/ci.yml` | `push: branches: [main]` | `[main, master]` until the rename, then `[master]` (rollout step 3.7) |
+| `.github/workflows/codeql.yml` | `push: branches: [main]` | `[main, master]` until the rename, then `[master]` (rollout step 3.7) |
 | `Jenkinsfile_CNP` | header comment, "default branch is `main`, where Jenkins does nothing" | Rewrite (FR-011) |
 | `Jenkinsfile_nightly` | "runs on `main` every weekday" | `master` |
 | `README.md` | "Branches" section (lines ~371-376) | Rewrite for `master` |

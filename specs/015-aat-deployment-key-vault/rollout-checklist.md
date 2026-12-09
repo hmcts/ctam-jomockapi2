@@ -174,6 +174,7 @@ kustomize build --load-restrictor LoadRestrictionsNone apps/ctam/aat/base
      ```
      Then edit it in the UI under **Require status checks to pass**.
 6. [ ] Jenkins: in `HMCTS_a_to_c/ctam-jomockapi2`, use **Scan Repository Now** (or wait for the periodic scan). A `master` job appears and the nightly folder `HMCTS_a_to_c_Nightly` gets `ctam-jomockapi2 » master`. The `main` job disappears.
+7. [ ] In a small pull request, remove `main` from the `push` triggers in `.github/workflows/ci.yml` and `.github/workflows/codeql.yml`, leaving `branches: [master]`. Until the rename both are listed, so pushes to `main` stay checked after 015 merges.
 
 ## Step 4: Check the first AAT build (Jenkins, `master`)
 

@@ -76,7 +76,7 @@ Always run `/speckit-analyze` before `/speckit-implement` — it catches coverag
     - The new `values.aat.template.yaml` gives the pipeline's temporary AAT copy (`ctam-jomockapi-staging`, `https://ctam-jomockapi-staging.aat.platform.hmcts.net`) `${IMAGE_NAME}` and `${SERVICE_FQDN}`, and no token.
     - Flux's long-lived copy keeps `values.yaml`'s host, `ctam-jomockapi-aat.service.core-compute-aat.internal`.
   - **Pipeline**: `Jenkinsfile_CNP` sets `ctam-preview-token` only when the branch isn't `master`. On `master` it runs `loadVaultSecrets(['ctam-${env}': [secret('jomockapi-bearer-tokens', 'TEST_BEARER_TOKEN')]])`, because a vault secret loaded on pull requests would replace preview's token.
-  - **Default branch**: GitHub Actions push triggers are on `master`, because the library and the CFT Jenkins organisation only discover `master` for AAT, production and nightly. The branch rename itself is a manual step.
+  - **Default branch**: GitHub Actions push triggers are on `main` and `master` until the rename, then `master` only (rollout step 3.7), because the library and the CFT Jenkins organisation only discover `master` for AAT, production and nightly. The branch rename itself is a manual step.
   - **Tests**:
     - `DeploymentValuesTest` (unit) parses the three values files and pins the vault, alias, mandatory import, no token variable, no `aadIdentityName`, preview's opt-out and quoted token, and the AAT template's two keys.
     - `ConfigTreeBearerTokensIntegrationTest` starts the app without the `test` profile against a temporary config tree: tokens are read with the trailing newline trimmed, a missing directory fails, and an empty file fails.

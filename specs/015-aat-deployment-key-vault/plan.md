@@ -66,7 +66,7 @@
 | X. Configuration over hard-coding | **Pass.** Each environment's token source is chosen in deployment values; the application stays generic. |
 | XI. Testability | **Pass.** `DeploymentValuesTest` and `ConfigTreeBearerTokensIntegrationTest` (research R-8) cover the new behaviour. The Helm render and the Jenkins and AAT checks are documented manual steps, because they need registry or cluster access CI doesn't have. |
 | XII. Simplicity | **Pass.** Uses the chart's built-in vault mount and Spring's built-in config tree, with no new code. |
-| XIII. Automated quality gates | **Pass.** `check` and every suite are unchanged. CI and CodeQL push triggers follow the default branch (`master`); pull-request triggers are unchanged. |
+| XIII. Automated quality gates | **Pass.** `check` and every suite are unchanged. CI and CodeQL push triggers cover `main` and `master` until the rename, then `master` only; pull-request triggers are unchanged. |
 | XIV. Correlation IDs / logging | **Pass.** Untouched. |
 | XV. Security | **Pass.** AAT tokens live only in Key Vault. The mandatory import plus `SecurityProperties` prevent any fallback. Pull-request code never receives the AAT token. No secrets are committed. |
 | XVI. Dependencies | **Pass.** None added, and the lockfile is unchanged. |
@@ -104,8 +104,8 @@ charts/ctam-jomockapi/
 └── values.aat.template.yaml         # NEW: image, ingressHost
 Jenkinsfile_CNP                      # vault token on master; preview token on PRs; comments
 Jenkinsfile_nightly                  # comments: master
-.github/workflows/ci.yml             # push: [master]
-.github/workflows/codeql.yml         # push: [master]
+.github/workflows/ci.yml             # push: [main, master] until the rename
+.github/workflows/codeql.yml         # push: [main, master] until the rename
 src/test/java/uk/gov/hmcts/ctam/jo/config/DeploymentValuesTest.java                       # NEW
 src/integrationTest/java/uk/gov/hmcts/ctam/jo/ConfigTreeBearerTokensIntegrationTest.java          # NEW
 README.md, CNP-ONBOARDING-PLAN.md, CLAUDE.md                                               # docs

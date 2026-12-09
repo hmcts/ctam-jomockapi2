@@ -123,7 +123,7 @@ Write these first and see them fail.
 
 **Independent Test**: `git grep -n -E '\bmain\b' -- .github Jenkinsfile_CNP Jenkinsfile_nightly README.md CNP-ONBOARDING-PLAN.md CLAUDE.md`, with every hit reviewed by hand: none may name `main` as the current default branch (words such as "main-code" and "the main CI build" are fine). The README and `CNP-ONBOARDING-PLAN.md` describe AAT and link the checklist.
 
-- [X] T012 [P] [US4] `.github/workflows/ci.yml` and `.github/workflows/codeql.yml`: change `push: branches: [main]` to `[master]`. Leave `pull_request` and the CodeQL schedule alone (R-7).
+- [X] T012 [P] [US4] `.github/workflows/ci.yml` and `.github/workflows/codeql.yml`: change `push: branches: [main]` to `[master]`. Leave `pull_request` and the CodeQL schedule alone (R-7). *Amended after code review (2026-12-09): `[main, master]` until the rename, so pushes to `main` between merging 015 and the rename are still checked; rollout step 3.7 removes `main`.*
 - [X] T013 [P] [US4] `Jenkinsfile_nightly`: header comment says it runs on `master` every weekday. Add that the CFT Jenkins nightly organisation folder discovers only `master` and `nightly-dev`, which is why the branch rename is needed (R-7). Keep the code unchanged.
 - [X] T014 [US4] `CNP-ONBOARDING-PLAN.md`:
   - Design line: add `specs/015-aat-deployment-key-vault/`.

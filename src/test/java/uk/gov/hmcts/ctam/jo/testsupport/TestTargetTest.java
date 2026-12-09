@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 import static org.assertj.core.api.Assertions.assertThat;
 import static uk.gov.hmcts.ctam.jo.testsupport.TestTarget.BASE_URL_PROPERTY;
 import static uk.gov.hmcts.ctam.jo.testsupport.TestTarget.TOKEN_PROPERTY;
+import static uk.gov.hmcts.ctam.jo.testsupport.TestTarget.TOKENS_PROPERTY;
 
 class TestTargetTest {
 
@@ -53,6 +54,18 @@ class TestTargetTest {
     @Test
     void ignoresABlankConfiguredToken() {
         withProperty(TOKEN_PROPERTY, "", () -> assertThat(TestTarget.token()).isEqualTo(TestTokens.TOKEN));
+    }
+
+    @Test
+    void listsEveryConfiguredTokenWithoutBlanks() {
+        withProperty(TOKENS_PROPERTY, " vault-a, ,vault-b ,",
+                     () -> assertThat(TestTarget.tokens()).containsExactly("vault-a", "vault-b"));
+    }
+
+    @Test
+    void listsOnlyTheTokenWhenNoTokensAreConfigured() {
+        withProperty(TOKENS_PROPERTY, null, () -> withProperty(TOKEN_PROPERTY, "deployed-token",
+                     () -> assertThat(TestTarget.tokens()).containsExactly("deployed-token")));
     }
 
     /**
