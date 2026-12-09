@@ -14,5 +14,5 @@ spec:
   type: service
   system: ctam
   lifecycle: experimental
-  # TODO: replace with the owning team's Backstage group before merging (see CNP-ONBOARDING-PLAN.md).
-  owner: group:TODO-ctam-owners
+  # Backstage groups mirror GitHub teams: this is hmcts/ctam.
+  owner: group:ctam

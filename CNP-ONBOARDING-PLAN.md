@@ -51,8 +51,8 @@ Derived names follow the pattern `{product}-{component}` = `ctam-jomockapi`.
 | **Boot jar** | `build/libs/ctam-jomockapi.jar` |
 | **Java package** | `uk.gov.hmcts.ctam.jo` |
 | **Backstage component** | `ctam-jomockapi` (`catalog-info.yaml`) |
-| **Owning team (GitHub, Backstage)** | TODO: fill in `.github/CODEOWNERS` and `catalog-info.yaml` |
-| **Slack contact** | TODO |
+| **Owning team (GitHub, Backstage)** | `@hmcts/ctam` in `.github/CODEOWNERS`, `group:ctam` in `catalog-info.yaml` |
+| **Slack contact** | `#ctam-builds` (Jenkins and Flux notifications) |
 
 ---
 
@@ -62,9 +62,9 @@ Derived names follow the pattern `{product}-{component}` = `ctam-jomockapi`.
 |---|------|--------|-------|
 | 1.1 | Repo exists at `github.com/hmcts/ctam-jomockapi2` | ✅ Done | Public |
 | 1.2 | GitHub topic `jenkins-cft-a-c` | ✅ Done | Lets the Jenkins organisation scan find the repo |
-| 1.3 | `catalog-info.yaml` | ✅ Done | Owner is a placeholder until 1.5 |
+| 1.3 | `catalog-info.yaml` | ✅ Done | Owner `group:ctam` |
 | 1.4 | `.github/` CODEOWNERS, renovate.json, PR and issue templates, stale.yml | ✅ Done | |
-| 1.5 | Replace the owner placeholders in CODEOWNERS and `catalog-info.yaml` | ○ To do | Before merging |
+| 1.5 | Replace the owner placeholders in CODEOWNERS and `catalog-info.yaml` | ✅ Done | GitHub team `hmcts/ctam` |
 | 1.6 | Branch protection on `main` | ⚠️ Check first | GitHub Actions `ci.yml` and CodeQL as required checks |
 | 1.7 | `SECURITY.md` | ✅ Done | |
 
