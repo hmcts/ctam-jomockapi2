@@ -1,0 +1,10 @@
+# The owning team: CTAM (Courts and Tribunals Availability Management).
+* @hmcts/ctam
+
+# Ignore files updated by Renovate
+gradle/wrapper/gradle-wrapper.properties
+gradle.lockfile
+Dockerfile
+build.gradle
+charts/**/Chart.yaml
+.github/workflows/*.yml
